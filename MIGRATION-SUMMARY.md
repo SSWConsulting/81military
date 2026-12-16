@@ -23,7 +23,7 @@ From [migration/transform-report.json](migration/transform-report.json):
 
 - **Pages:** 1, *Gateway Court* (`src/content/page/sample-page.mdx`), served at `/` like on the live site
 - **Posts:** 0 (the site has none)
-- **Categories:** 1, *Uncategorized* (`src/content/category/uncategorized.json`)
+- **Categories:** none kept. WordPress's default *Uncategorized* was migrated, then removed because the site has no posts (see Decisions made).
 - **Media:** 1 file, `public/uploads/2019/04/SSW-Sydney.jpg` (the only image the content uses)
 - **Site settings:** the site title and tagline are in `src/content/config/config.json`
 - **Skipped:** *Privacy Policy* (a draft, WordPress's default template text)
@@ -41,14 +41,20 @@ From [migration/transform-report.json](migration/transform-report.json):
 | Old URL | New URL |
 |---|---|
 | `/sample-page/` | `/` (301 redirect in `astro.config.mjs`) |
+| `/category/uncategorized/` | `/` (301 redirect; the empty category was removed) |
 
 Every other URL is unchanged. The site uses plain permalinks, but no published entry relies on a query-string URL: the only page is the front page, so no old link is lost.
 
 ## Needs a decision
 
-1. **Privacy Policy draft.** It was never published, so it was skipped. Re-run `transform-content.ts --drafts` if you want it.
-2. **Empty category page.** `/category/uncategorized/` exists only because WordPress always creates *Uncategorized*. There are no posts. Keep it or delete the file.
-3. **Single sign-on and Honeypot.** These have no equivalent on the new site and need none: editors sign in to TinaCloud with their own accounts, and the site has no forms for Honeypot to protect.
+Nothing.
+
+## Decisions made
+
+- **Single sign-on and Honeypot plugins:** not carried over, and nothing replaces them. Editors sign in to TinaCloud with their own accounts, and the site has no forms for Honeypot to protect.
+- **Privacy Policy:** left out. It was an unpublished draft of WordPress's default template text. To bring it in, re-run `transform-content.ts --drafts`, but that also overwrites the homepage (see Hand-made changes).
+- **Empty category page:** removed (2026-12-15). `/category/uncategorized/` existed only because WordPress always creates *Uncategorized*, and the site has no posts. Its old URL redirects to `/`. The category collection stays in the editor, so categories can be added again if posts are ever written. `migration/transform-report.json`'s URL list was edited to match.
+- **Custom CSS, site icon, Google Analytics:** ported (see Ported from the theme).
 
 ## Side effects on the live site
 
@@ -98,7 +104,7 @@ migration/node_modules/.bin/tsx migration/transform-content.ts
 
 ## Going live
 
-1. **Review** the local site with the content team, and settle **Needs a decision** above.
+1. **Review** the preview with the content team, and settle anything new it raises.
 2. **Push the code to GitHub.** Create an empty repository (for example under SSWConsulting), add it as `origin`, commit and push. `migration/` stays out, apart from `schema.json`, `context.md` and `transform-report.json`.
 3. **Connect TinaCloud.** At [app.tina.io](https://app.tina.io), create a project from the repository and invite the editors. Copy its Client ID and a read-only token into `PUBLIC_TINA_CLIENT_ID` and `TINA_TOKEN` (see `.env.example`).
 4. **Deploy.** Import the repository into Vercel, Netlify or Cloudflare. The starter picks the right adapter by itself. Set the two TinaCloud variables, plus `SITE_URL=https://81military.com.au`.

@@ -58,6 +58,8 @@ export default defineConfig({
 	adapter: await getAdapter(),
 	redirects: {
 		"/sample-page": "/",
+		// Empty WordPress default category (no posts); removed on 2026-12-15.
+		"/category/uncategorized": "/",
 	},
 	integrations: [mdx(), sitemap(), icon(), tina()],
 	build: {

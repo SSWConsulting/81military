@@ -1,62 +1,45 @@
-This is a [TinaCMS](https://tina.io/) starter project.
+# 81military.com.au
 
-Edit your site visually in the browser, ship it as fast static HTML.
+The website for 81 Military Road, Neutral Bay (Gateway Court), home of SSW Consulting and SSW TV. Built with [Astro](https://astro.build) and edited with [TinaCMS](https://tina.io). It was migrated from WordPress; see [MIGRATION-SUMMARY.md](MIGRATION-SUMMARY.md) for what came across and the go-live checklist.
 
-## Getting started
-
-Create the project:
-
-```sh
-pnpm dlx create-tina-app@latest --template tina-astro-starter
-```
-
-Install dependencies:
-
-> [!NOTE]
-> **[Which package manager is best for Node.js?](https://www.ssw.com.au/rules/best-package-manager-for-node)** The right one makes a real difference to your workflow. We recommend pnpm for its speed and efficient dependency handling — this SSW rule explains why.
+## Run it locally
 
 ```sh
 pnpm install
-```
-
-Start the dev server, then edit visually at `localhost:4321/admin/`:
-
-```sh
 pnpm dev
 ```
 
-![homepage](./public/home-page.png)
+- Site: http://localhost:4321
+- Editor: http://localhost:4321/admin
 
-**Figure: Homepage UI**
+If pnpm says the project "is configured to use yarn", a `packageManager` field in a parent folder's `package.json` is in the way. Prefix the commands with `COREPACK_ENABLE_STRICT=0`.
 
-## Features 
+## Where things are
 
-- Visual editing via [`@tinacms/astro`](https://www.npmjs.com/package/@tinacms/astro) — a vanilla-JS bridge, with no React in the page tree
-- Tailwind CSS v4 block builder: Hero, CTA, Features, Stats, Testimonial, Callout, Content, Split, and Video
-- Light/dark theme toggle with a Tina-ember space theme
-- Markdown and MDX with `<TinaMarkdown>` rich-text rendering
-- Collections for Pages, Blog, and global Config
-- Astro view transitions, SEO meta, OpenGraph, sitemap, and RSS
-- Icons via [`astro-icon`](https://github.com/natemoo-re/astro-icon) and the Tabler set
+| What | Where |
+|---|---|
+| Page content (Gateway Court) | `src/content/page/sample-page.mdx`, served at `/` |
+| Site title, tagline, logo, menu, footer name | `src/content/config/config.json` (Global Config in the editor) |
+| Content model, mirroring the WordPress editor | `tina/collections/wordpress/` |
+| URL rules (WordPress permalinks) | `src/lib/wordpress.json`, rendered by `src/pages/[...path].astro` |
+| SSW brand colours and page styles | `src/styles/global.css` (tokens at the top, page-body styles at the end) |
+| Header, footer, `<head>` (favicon, Google Analytics) | `src/components/Header.astro`, `Footer.astro`, `BaseHead.astro` |
+| Redirects from old WordPress URLs | `redirects` in `astro.config.mjs` |
+| Migration tooling and working files | `migration/` (mostly gitignored) |
 
 ## Deploying
 
-The starter is host-neutral — it isn't tied to any one platform. Every content page is prerendered to static HTML; the only on-demand route is the `/tina-island` endpoint that powers live visual editing.
+`astro.config.mjs` picks the adapter from the build environment: Vercel, Cloudflare (Pages or Workers) and Netlify are detected automatically, and anywhere else falls back to a Node server (`node ./dist/server/entry.mjs`).
 
-`astro.config.mjs` picks the right adapter automatically from the platform's build environment — [Vercel](https://docs.astro.build/en/guides/integrations-guide/vercel/), [Cloudflare](https://docs.astro.build/en/guides/integrations-guide/cloudflare/) (Pages or Workers) and [Netlify](https://docs.astro.build/en/guides/integrations-guide/netlify/) are detected and configured with no changes, and anywhere else falls back to a portable [Node](https://docs.astro.build/en/guides/integrations-guide/node/) server you can run with `node ./dist/server/entry.mjs`. The bundled `wrangler.jsonc` targets Cloudflare Workers and enables `nodejs_compat`, which the editing route's `node:async_hooks` needs.
+The production build (`pnpm build`) compiles the editor against TinaCloud, so set these in the host's environment (see `.env.example`):
 
-Set `SITE_URL` to your production URL — it feeds the sitemap, RSS, and OpenGraph tags; see `.env.example`. Most platforms inject their own deploy URL as a fallback, but Cloudflare Workers exposes none, so set `SITE_URL` there to avoid `localhost` canonicals.
+- `PUBLIC_TINA_CLIENT_ID` and `TINA_TOKEN`, from the project at [app.tina.io](https://app.tina.io)
+- `SITE_URL=https://81military.com.au`, used for canonical URLs, the sitemap and social previews
 
-### Before your first deploy: TinaCloud credentials
+`pnpm build:local` builds without TinaCloud, for checking a build on your machine.
 
-The default `pnpm build` compiles the CMS against TinaCloud, so it needs your project credentials. Without them it fails fast with `ERR_MISSING_CLOUD_CREDS`. Create a project at [app.tina.io](https://app.tina.io), then set `PUBLIC_TINA_CLIENT_ID` and `TINA_TOKEN` (see `.env.example`) in your host's environment variables.
-
-To build without TinaCloud — a purely local/offline build with no auth — run `pnpm build:local` instead, which skips the cloud checks.
+Google Analytics (`G-M9RDFEHYWS`) only loads when the site is served from `81military.com.au`, so local and preview builds don't send visits.
 
 ## A note on React
 
-`react` and `react-dom` are both pinned to the same version (`^19.2.7`) in `devDependencies` for the TinaCMS admin UI build only — the site itself ships zero React. The pin keeps the two packages locked in lockstep; without it, pnpm's peer auto-install can pair mismatched `react` / `react-dom` versions and the admin crashes on init (`Cannot read properties of undefined (reading 'ReactCurrentDispatcher')`). This is tracked in [tinacms#6985](https://github.com/tinacms/tinacms/issues/6985); remove the pin once Tina declares `react` / `react-dom` as direct dependencies.
-
-## Want to learn more?
-
-Read the [TinaCMS documentation](https://tina.io/docs) and the [Astro documentation](https://docs.astro.build), or come and say hello in the [TinaCMS Discord server](https://discord.gg/cG2UNREu).
+`react` and `react-dom` are pinned to the same version in `devDependencies` for the TinaCMS admin build only; the site itself ships no React. Without the pin, pnpm can pair mismatched versions and the admin crashes on load ([tinacms#6985](https://github.com/tinacms/tinacms/issues/6985)).

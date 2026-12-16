@@ -1,0 +1,62 @@
+---
+/**
+ * Generic single-entry template: title, date, featured image, every other
+ * field in schema order, then the body. A starting point — replace it with
+ * per-collection templates as the design takes shape.
+ */
+import type { TinaField } from 'tinacms';
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import FormattedDate from '../FormattedDate.astro';
+import FieldValue from './FieldValue.astro';
+import { mdxComponents } from '../mdx/components';
+import { fieldsOf, type Doc } from '../../lib/wordpress-content';
+
+interface Props {
+	doc: Doc;
+	byFile: Map<string, Doc>;
+}
+
+const { doc, byFile } = Astro.props;
+const v = doc.values;
+const SHOWN_ABOVE = new Set(['title', 'date', 'featured_image', 'excerpt', 'seo', 'body']);
+const fields = fieldsOf(doc.collection).filter((f) => !SHOWN_ABOVE.has(f.name) && v[f.name] !== undefined && v[f.name] !== null) as TinaField[];
+const isPost = doc.collection === 'post';
+---
+
+{v.featured_image && (
+	<!-- Featured Image as a full-width banner, with the title over its lower edge. -->
+	<section class="relative isolate flex h-[260px] w-full items-end overflow-hidden bg-[var(--ssw-charcoal)] sm:h-[360px] lg:h-[440px]">
+		<img src={v.featured_image} alt="" class="absolute inset-0 -z-10 h-full w-full object-cover" fetchpriority="high" />
+		<div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/25 to-transparent" aria-hidden="true"></div>
+		<div class="mx-auto w-full max-w-3xl px-6 pb-8 sm:pb-10">
+			{isPost && v.date && (
+				<p class="text-sm text-white/80"><FormattedDate date={new Date(v.date)} /></p>
+			)}
+			<h1 class="mt-2 text-4xl font-bold tracking-tight text-white drop-shadow-sm lg:text-5xl">{doc.title}</h1>
+		</div>
+	</section>
+)}
+
+<main class:list={['mx-auto max-w-3xl px-6 pb-16', v.featured_image ? 'pt-10 sm:pt-12' : 'pt-12 sm:pt-16']}>
+	{!v.featured_image && (
+		<header class="mb-8">
+			{isPost && v.date && (
+				<p class="text-sm text-muted-foreground"><FormattedDate date={new Date(v.date)} /></p>
+			)}
+			<h1 class="mt-2 text-4xl font-bold tracking-tight text-foreground lg:text-5xl">{doc.title}</h1>
+		</header>
+	)}
+	{v.excerpt && <p class="mb-8 text-lg text-muted-foreground">{v.excerpt}</p>}
+
+	{fields.length > 0 && (
+		<dl class="mb-10 grid gap-4 rounded-xl border bg-card p-6 text-sm">
+			{fields.map((field) => <FieldValue field={field} value={v[field.name]} byFile={byFile} />)}
+		</dl>
+	)}
+
+	{v.body && (
+		<div class="prose prose-lg max-w-none">
+			<TinaMarkdown content={v.body} components={mdxComponents} />
+		</div>
+	)}
+</main>

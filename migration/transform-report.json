@@ -1,0 +1,28 @@
+{
+  "migrated": {
+    "page": 1,
+    "category": 2
+  },
+  "skipped": [
+    "page/privacy-policy (draft)"
+  ],
+  "passwordProtected": [],
+  "media": 1,
+  "comments": 0,
+  "urls": [
+    "/",
+    "/category/uncategorized/",
+    "/category/uncategorized/"
+  ],
+  "urlMismatches": [],
+  "queryUrls": [],
+  "warnings": [
+    "No term links recorded for \"category\", so its URLs assume WordPress's defaults. Compare a few with the live site."
+  ],
+  "removed": [],
+  "generated": {
+    "src/content/page/sample-page.mdx": "443f78f86bbf06a5295ab0c9cbc01eff7932cbea37bcf174fa2f4c7f39339e61",
+    "src/content/category/uncategorized.json": "15a6936563910c27308851408097a3c4345252b9eabe4a817d9fb33423b4bf20",
+    "public/uploads/2019/04/SSW-Sydney.jpg": "ac95da3fa9dedf553d951e98ec2d79b34ab080ced81f4bd1cadeb3f4ee597fc1"
+  }
+}

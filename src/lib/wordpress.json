@@ -1,0 +1,39 @@
+{
+  "routes": {
+    "post": {
+      "kind": "post",
+      "label": "Posts",
+      "pattern": "/:path/"
+    },
+    "page": {
+      "kind": "page",
+      "label": "Pages",
+      "pattern": "/:path/"
+    },
+    "category": {
+      "kind": "taxonomy",
+      "label": "Categories",
+      "pattern": "/category/:path/",
+      "usedBy": {
+        "post": "categories"
+      }
+    },
+    "tag": {
+      "kind": "taxonomy",
+      "label": "Tags",
+      "pattern": "/tag/:path/",
+      "usedBy": {
+        "post": "tags"
+      }
+    }
+  },
+  "site": {
+    "title": "81 Military Road, Neutral Bay, Sydney – Home of SSW Consulting and SSW TV",
+    "tagline": "Owned by SSW"
+  },
+  "frontPage": {
+    "collection": "page",
+    "path": "sample-page"
+  },
+  "postsPage": null
+}

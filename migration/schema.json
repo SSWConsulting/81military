@@ -1,0 +1,188 @@
+{
+  "generatedAt": "2026-12-15T21:43:54.927Z",
+  "siteUrl": "https://81military.com.au",
+  "wpVersion": "7.2",
+  "site": {
+    "title": "81 Military Road, Neutral Bay, Sydney – Home of SSW Consulting and SSW TV",
+    "tagline": "Owned by SSW",
+    "permalinkStructure": "",
+    "frontPage": {
+      "show": "page",
+      "pageId": 2
+    }
+  },
+  "postTypes": [
+    {
+      "name": "post",
+      "label": "Posts",
+      "editor": "block",
+      "fields": [
+        {
+          "type": "string",
+          "name": "title",
+          "label": "Title",
+          "isTitle": true,
+          "required": true,
+          "source": {
+            "kind": "core",
+            "wpField": "post_title"
+          }
+        },
+        {
+          "type": "datetime",
+          "name": "date",
+          "label": "Publish date",
+          "source": {
+            "kind": "core",
+            "wpField": "post_date"
+          }
+        },
+        {
+          "type": "string",
+          "name": "excerpt",
+          "label": "Excerpt",
+          "ui": {
+            "component": "textarea"
+          },
+          "source": {
+            "kind": "core",
+            "wpField": "post_excerpt"
+          }
+        },
+        {
+          "type": "image",
+          "name": "featured_image",
+          "label": "Featured Image",
+          "source": {
+            "kind": "core",
+            "wpField": "_thumbnail_id"
+          }
+        },
+        {
+          "type": "object",
+          "name": "categories",
+          "label": "Categories",
+          "list": true,
+          "fields": [
+            {
+              "type": "reference",
+              "name": "item",
+              "label": "Category",
+              "collections": [
+                "category"
+              ]
+            }
+          ],
+          "source": {
+            "kind": "taxonomy",
+            "taxonomy": "category"
+          }
+        },
+        {
+          "type": "object",
+          "name": "tags",
+          "label": "Tags",
+          "list": true,
+          "fields": [
+            {
+              "type": "reference",
+              "name": "item",
+              "label": "Tag",
+              "collections": [
+                "tag"
+              ]
+            }
+          ],
+          "source": {
+            "kind": "taxonomy",
+            "taxonomy": "post_tag"
+          }
+        },
+        {
+          "type": "rich-text",
+          "name": "body",
+          "label": "Content",
+          "source": {
+            "kind": "core",
+            "wpField": "post_content"
+          }
+        }
+      ],
+      "unmapped": []
+    },
+    {
+      "name": "page",
+      "label": "Pages",
+      "editor": "block",
+      "fields": [
+        {
+          "type": "string",
+          "name": "title",
+          "label": "Title",
+          "isTitle": true,
+          "required": true,
+          "source": {
+            "kind": "core",
+            "wpField": "post_title"
+          }
+        },
+        {
+          "type": "datetime",
+          "name": "date",
+          "label": "Publish date",
+          "source": {
+            "kind": "core",
+            "wpField": "post_date"
+          }
+        },
+        {
+          "type": "image",
+          "name": "featured_image",
+          "label": "Featured Image",
+          "source": {
+            "kind": "core",
+            "wpField": "_thumbnail_id"
+          }
+        },
+        {
+          "type": "rich-text",
+          "name": "body",
+          "label": "Content",
+          "source": {
+            "kind": "core",
+            "wpField": "post_content"
+          }
+        }
+      ],
+      "unmapped": []
+    }
+  ],
+  "taxonomies": [
+    {
+      "name": "category",
+      "label": "Categories",
+      "hierarchical": true,
+      "postTypes": [
+        "post"
+      ]
+    },
+    {
+      "name": "post_tag",
+      "label": "Tags",
+      "hierarchical": false,
+      "postTypes": [
+        "post"
+      ]
+    }
+  ],
+  "plugins": {
+    "acf": false,
+    "yoast": false,
+    "rankMath": false,
+    "active": [
+      "header-footer-code-manager",
+      "single-sign-on-with-azure-active-directory",
+      "honeypot"
+    ]
+  }
+}

@@ -68,3 +68,9 @@ deno.lock
 .netlify
 .wrangler
 dist
+
+# WordPress migration working files: credentials, raw export (has author emails), tooling
+migration/*
+!migration/schema.json
+!migration/context.md
+!migration/transform-report.json

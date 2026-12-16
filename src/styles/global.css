@@ -2,8 +2,7 @@
 @import '@fontsource-variable/inter';
 @plugin '@tailwindcss/typography';
 
-/* Drive the dark: variant from the .dark class (toggled by ThemeToggle),
-   not the prefers-color-scheme media query. */
+/* Light only (SSW brand default). Kept so any dark: utilities never follow the OS theme. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Metric-matched Arial fallback so the Inter swap doesn't reflow text (CLS). */
@@ -48,52 +47,39 @@
 }
 
 :root {
-	--radius: 0.625rem;
-	--background: oklch(0.99 0.004 285);
-	--foreground: oklch(0.20 0.03 285);
-	--card: oklch(1 0.002 285);
-	--card-foreground: oklch(0.20 0.03 285);
-	--popover: oklch(1 0.002 285);
-	--popover-foreground: oklch(0.20 0.03 285);
-	--primary: oklch(0.57 0.198 37);
-	--primary-foreground: oklch(0.99 0.005 285);
-	--secondary: oklch(0.96 0.01 285);
-	--secondary-foreground: oklch(0.30 0.04 285);
-	--muted: oklch(0.96 0.01 285);
-	--muted-foreground: oklch(0.48 0.03 285);
-	--accent: oklch(0.95 0.02 285);
-	--accent-foreground: oklch(0.30 0.05 285);
-	--destructive: oklch(0.577 0.245 27.325);
-	--border: oklch(0.90 0.012 285);
-	--input: oklch(0.90 0.012 285);
-	--ring: oklch(0.57 0.198 37);
-	--chart-1: oklch(0.646 0.222 41.116);
-	--chart-2: oklch(0.6 0.118 184.704);
-	--chart-3: oklch(0.398 0.07 227.392);
-	--chart-4: oklch(0.828 0.189 84.429);
-	--chart-5: oklch(0.769 0.188 70.08);
+	/* SSW brand (light mode only, per the SSW brand guidelines):
+	   SSW Red #CC4141, Charcoal #333333, Grey #AAAAAA, Dark Grey #797979. */
+	--ssw-red: #cc4141;
+	--ssw-charcoal: #333333;
+	--ssw-grey: #aaaaaa;
+	--ssw-dark-grey: #797979;
+	--radius: 0.375rem;
+	--background: #ffffff;
+	--foreground: var(--ssw-charcoal);
+	--card: #ffffff;
+	--card-foreground: var(--ssw-charcoal);
+	--popover: #ffffff;
+	--popover-foreground: var(--ssw-charcoal);
+	--primary: var(--ssw-red);
+	--primary-foreground: #ffffff;
+	--secondary: #f5f5f5;
+	--secondary-foreground: var(--ssw-charcoal);
+	--muted: #f5f5f5;
+	--muted-foreground: var(--ssw-dark-grey);
+	--accent: #f5f5f5;
+	--accent-foreground: var(--ssw-charcoal);
+	--destructive: var(--ssw-red);
+	--border: #e5e5e5;
+	--input: var(--ssw-grey);
+	--ring: var(--ssw-red);
+	--chart-1: var(--ssw-red);
+	--chart-2: var(--ssw-charcoal);
+	--chart-3: var(--ssw-dark-grey);
+	--chart-4: var(--ssw-grey);
+	--chart-5: #e5e5e5;
+	color-scheme: light;
 }
 
-.dark {
-	--background: oklch(0.16 0.02 285);
-	--foreground: oklch(0.95 0.012 285);
-	--card: oklch(0.21 0.025 285);
-	--card-foreground: oklch(0.95 0.012 285);
-	--popover: oklch(0.21 0.025 285);
-	--popover-foreground: oklch(0.95 0.012 285);
-	--primary: oklch(0.70 0.18 40);
-	--primary-foreground: oklch(0.16 0.02 285);
-	--secondary: oklch(0.26 0.03 285);
-	--secondary-foreground: oklch(0.95 0.012 285);
-	--muted: oklch(0.26 0.03 285);
-	--muted-foreground: oklch(0.72 0.03 285);
-	--accent: oklch(0.28 0.04 285);
-	--accent-foreground: oklch(0.95 0.012 285);
-	--destructive: oklch(0.70 0.19 22);
-	--border: oklch(0.95 0.01 285 / 12%);
-	--input: oklch(0.95 0.01 285 / 15%);
-	--ring: oklch(0.70 0.18 40);
-}
 
 @layer base {
 	* {
@@ -104,7 +90,6 @@
 		color: var(--foreground);
 		font-family: var(--font-sans);
 		margin: 0;
-		padding-top: 5rem;
 	}
 	.bg-default {
 		background-color: var(--background);
@@ -118,7 +103,7 @@
 	--tw-prose-body: var(--foreground);
 	--tw-prose-headings: var(--foreground);
 	--tw-prose-lead: var(--muted-foreground);
-	--tw-prose-links: var(--primary);
+	--tw-prose-links: var(--foreground);
 	--tw-prose-bold: var(--foreground);
 	--tw-prose-counters: var(--muted-foreground);
 	--tw-prose-bullets: var(--muted-foreground);
@@ -140,4 +125,108 @@
 }
 @media (prefers-reduced-motion: no-preference) {
 	.star-twinkle { animation: twinkle var(--twinkle-dur, 4s) ease-in-out infinite; animation-delay: var(--d, 0s); }
+}
+
+/* Ported from the WordPress site's Additional CSS (Customizer, Twenty Sixteen theme).
+   Unlayered, like the original, so it wins over the typography plugin's heading colour. */
+h2 {
+	color: #cc4141;
+}
+
+/* ---------------------------------------------------------------------------
+   81 Military page body: the WordPress page's structure, styled to the SSW brand.
+   Unlayered so these win over the typography plugin.
+   --------------------------------------------------------------------------- */
+
+/* Section labels ("Commercial businesses", "Restaurants", "More"): h4 in WordPress. */
+.prose h4 {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin-top: 3rem;
+	margin-bottom: 0.25rem;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--ssw-dark-grey);
+}
+/* The page opens with a label straight under the banner: no extra gap. */
+.prose > h4:first-child {
+	margin-top: 0;
+}
+.prose h4::before {
+	content: '';
+	width: 1.5rem;
+	height: 3px;
+	background: var(--ssw-red);
+}
+
+/* Business names: h2, red (the ported Customizer rule above), tighter spacing under a label. */
+.prose h2 {
+	margin-top: 1.25rem;
+	margin-bottom: 0.5rem;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+.prose h4 + h2 {
+	margin-top: 0.75rem;
+}
+.prose h3 {
+	font-weight: 700;
+}
+
+/* Links: body-text colour, underlined; SSW Red only on hover. */
+.prose a,
+.card-link {
+	color: var(--foreground);
+	text-decoration: underline;
+	text-decoration-color: currentColor;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+	transition: color 0.15s;
+}
+.prose a:hover,
+.card-link:hover {
+	color: var(--ssw-red);
+}
+
+/* Business cards: the name sits flush at the top (the page-level h2 margins don't apply). */
+.prose .business-card > header h2 {
+	margin: 0;
+}
+/* Business cards: a description that opens with a heading shouldn't add a gap. */
+.business-card .prose > :first-child {
+	margin-top: 0;
+}
+
+.prose hr {
+	margin: 3rem 0;
+	border-color: var(--ssw-grey);
+}
+
+.prose img {
+	border-radius: var(--radius);
+}
+
+/* Google Maps links ("View on map") get a map-pin icon (Tabler "map-pin"). */
+/* (Links in plain text only; Business Cards draw their own icons.) */
+.prose a[href*='goo.gl/maps']:not(.card-link),
+.prose a[href*='google.com/maps']:not(.card-link) {
+	white-space: nowrap;
+}
+.prose a[href*='goo.gl/maps']:not(.card-link)::before,
+.prose a[href*='google.com/maps']:not(.card-link)::before {
+	content: '';
+	display: inline-block;
+	width: 1em;
+	height: 1em;
+	margin-right: 0.25em;
+	vertical-align: -0.125em;
+	background-color: currentColor;
+	-webkit-mask: var(--icon-map-pin) center / contain no-repeat;
+	mask: var(--icon-map-pin) center / contain no-repeat;
+}
+:root {
+	--icon-map-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0'/%3E%3Cpath d='M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 -11.314z'/%3E%3C/svg%3E");
 }

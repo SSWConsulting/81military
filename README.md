@@ -12,7 +12,7 @@ pnpm dev
 - Site: http://localhost:4321
 - Editor: http://localhost:4321/admin
 
-If pnpm says the project "is configured to use yarn", a `packageManager` field in a parent folder's `package.json` is in the way. Prefix the commands with `COREPACK_ENABLE_STRICT=0`.
+Needs Node 22.22 or later (`.node-version` pins the version Cloudflare builds with) and pnpm 11 (pinned in `package.json`).
 
 ## Where things are
 
@@ -28,6 +28,8 @@ If pnpm says the project "is configured to use yarn", a `packageManager` field i
 | Migration tooling and working files | `migration/` (mostly gitignored) |
 
 ## Deploying
+
+The site is hosted on **Cloudflare Workers** (Worker `81military-com-au`, see `wrangler.jsonc`). Cloudflare's Workers Builds builds every push to `main` with `pnpm build` and deploys it with `npx wrangler deploy`. Other branches get preview versions. The build needs `PUBLIC_TINA_CLIENT_ID`, `TINA_TOKEN` and `SITE_URL` as build variables.
 
 `astro.config.mjs` picks the adapter from the build environment: Vercel, Cloudflare (Pages or Workers) and Netlify are detected automatically, and anywhere else falls back to a Node server (`node ./dist/server/entry.mjs`).
 

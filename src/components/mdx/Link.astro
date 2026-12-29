@@ -1,0 +1,30 @@
+---
+/**
+ * Links in rich text. External links open in a new tab with an external-link
+ * icon after the text, and YouTube links also get a YouTube icon before it.
+ * SSW rules: https://www.ssw.com.au/rules/use-icons-to-not-surprise-users
+ * and https://www.ssw.com.au/rules/indicate-external-links
+ */
+import { Icon } from 'astro-icon/components';
+import { sanitizeHref } from '@tinacms/astro/sanitize';
+import ExternalIcon from '../ExternalIcon.astro';
+
+interface Props {
+	url?: string;
+}
+
+const OWN_HOSTS = ['81military.com.au', 'www.81military.com.au'];
+const YOUTUBE_HOSTS = ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be'];
+
+const href = sanitizeHref(Astro.props.url ?? '');
+const host = /^https?:\/\//i.test(href) && URL.canParse(href) ? new URL(href).hostname : undefined;
+const isExternal = !!host && !OWN_HOSTS.includes(host);
+const isYouTube = !!host && YOUTUBE_HOSTS.includes(host);
+// Trimmed so the underline doesn't run on under a stray space before the icon.
+const text = (await Astro.slots.render('default')).trim();
+---
+{isExternal ? (
+	<a href={href} target="_blank" rel="noopener noreferrer">{isYouTube && <span class="whitespace-nowrap"><Icon name="tabler:brand-youtube" class="link-icon mr-[0.25em]" aria-hidden="true" />&#8288;</span>}<Fragment set:html={text} /><ExternalIcon /></a>
+) : (
+	<a href={href}><Fragment set:html={text} /></a>
+)}

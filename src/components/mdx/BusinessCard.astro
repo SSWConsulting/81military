@@ -8,6 +8,8 @@
 import { Icon } from 'astro-icon/components';
 import { tinaField } from '@tinacms/astro/tina-field';
 import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import ExternalIcon from '../ExternalIcon.astro';
+import Link from './Link.astro';
 
 interface Props {
 	name?: string;
@@ -45,7 +47,7 @@ const hasDescription = Array.isArray(children?.children) && children.children.le
 					<div class="flex flex-wrap items-center gap-x-3 gap-y-2">
 						<span data-tina-field={edit('address')}>{address}</span>
 						{mapUrl && (
-							<a href={mapUrl} target="_blank" rel="noopener noreferrer" class="card-button" aria-label={`View on map: ${name}`} data-tina-field={edit('mapUrl')}>View on map</a>
+							<a href={mapUrl} target="_blank" rel="noopener noreferrer" class="card-button" data-tina-field={edit('mapUrl')}>View on map<span class="sr-only">: {name}</span><ExternalIcon /></a>
 						)}
 					</div>
 				</li>
@@ -59,7 +61,7 @@ const hasDescription = Array.isArray(children?.children) && children.children.le
 			{website && (
 				<li class="flex items-start gap-3">
 					<Icon name="tabler:world" class="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-					<a href={website} target="_blank" rel="noopener noreferrer" class="card-link break-words" data-tina-field={edit('website')}>{websiteLabel}</a>
+					<a href={website} target="_blank" rel="noopener noreferrer" class="card-link break-words" data-tina-field={edit('website')}>{websiteLabel}<ExternalIcon /></a>
 				</li>
 			)}
 		</ul>
@@ -67,7 +69,7 @@ const hasDescription = Array.isArray(children?.children) && children.children.le
 
 	{hasDescription && (
 		<div class="prose prose-lg mt-6 max-w-none border-t border-border pt-6" data-tina-field={edit('children')}>
-			<TinaMarkdown content={children} />
+			<TinaMarkdown content={children} components={{ a: Link }} />
 		</div>
 	)}
 </article>

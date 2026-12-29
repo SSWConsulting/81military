@@ -191,6 +191,14 @@ h2 {
 	color: var(--ssw-red);
 }
 
+/* Icons inside links (external link, YouTube), sized with the text. */
+.link-icon {
+	display: inline-block;
+	width: 1em;
+	height: 1em;
+	vertical-align: -0.125em;
+}
+
 /* Business cards: small outlined button ("View on map"). */
 .prose .card-button {
 	display: inline-flex;

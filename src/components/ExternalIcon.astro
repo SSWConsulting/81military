@@ -1,0 +1,9 @@
+---
+/**
+ * Icon after an external link, plus the words screen readers need.
+ * SSW rule: https://www.ssw.com.au/rules/indicate-external-links
+ * The word joiner and `nowrap` keep the icon on the same line as the last word.
+ */
+import { Icon } from 'astro-icon/components';
+---
+<span class="whitespace-nowrap">&#8288;<Icon name="tabler:external-link" class="link-icon ml-[0.2em]" aria-hidden="true" /></span><span class="sr-only"> (opens in a new tab)</span>

@@ -5,6 +5,7 @@
  * per-collection templates as the design takes shape.
  */
 import type { TinaField } from 'tinacms';
+import { tinaField } from '@tinacms/astro/tina-field';
 import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
 import FormattedDate from '../FormattedDate.astro';
 import FieldValue from './FieldValue.astro';
@@ -12,7 +13,7 @@ import { mdxComponents } from '../mdx/components';
 import { fieldsOf, type Doc } from '../../lib/wordpress-content';
 
 interface Props {
-	doc: Doc;
+	doc: Pick<Doc, 'collection' | 'title' | 'values'>;
 	byFile: Map<string, Doc>;
 }
 
@@ -21,18 +22,20 @@ const v = doc.values;
 const SHOWN_ABOVE = new Set(['title', 'date', 'featured_image', 'excerpt', 'seo', 'body']);
 const fields = fieldsOf(doc.collection).filter((f) => !SHOWN_ABOVE.has(f.name) && v[f.name] !== undefined && v[f.name] !== null) as TinaField[];
 const isPost = doc.collection === 'post';
+// Click-to-edit markers. Only set when `values` came from a Tina query with metadata (pages).
+const edit = (name: string) => tinaField(v as any, name) || undefined;
 ---
 
+{/* Featured Image as a full-width banner, with the title over its lower edge. */}
 {v.featured_image && (
-	<!-- Featured Image as a full-width banner, with the title over its lower edge. -->
-	<section class="relative isolate flex h-[260px] w-full items-end overflow-hidden bg-[var(--ssw-charcoal)] sm:h-[360px] lg:h-[440px]">
+	<section class="relative isolate flex h-[260px] w-full items-end overflow-hidden bg-[var(--ssw-charcoal)] sm:h-[360px] lg:h-[440px]" data-tina-field={edit('featured_image')}>
 		<img src={v.featured_image} alt="" class="absolute inset-0 -z-10 h-full w-full object-cover" fetchpriority="high" />
 		<div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/25 to-transparent" aria-hidden="true"></div>
 		<div class="mx-auto w-full max-w-3xl px-6 pb-8 sm:pb-10">
 			{isPost && v.date && (
 				<p class="text-sm text-white/80"><FormattedDate date={new Date(v.date)} /></p>
 			)}
-			<h1 class="mt-2 text-4xl font-bold tracking-tight text-white drop-shadow-sm lg:text-5xl">{doc.title}</h1>
+			<h1 class="mt-2 text-4xl font-bold tracking-tight text-white drop-shadow-sm lg:text-5xl" data-tina-field={edit('title')}>{doc.title}</h1>
 		</div>
 	</section>
 )}
@@ -43,7 +46,7 @@ const isPost = doc.collection === 'post';
 			{isPost && v.date && (
 				<p class="text-sm text-muted-foreground"><FormattedDate date={new Date(v.date)} /></p>
 			)}
-			<h1 class="mt-2 text-4xl font-bold tracking-tight text-foreground lg:text-5xl">{doc.title}</h1>
+			<h1 class="mt-2 text-4xl font-bold tracking-tight text-foreground lg:text-5xl" data-tina-field={edit('title')}>{doc.title}</h1>
 		</header>
 	)}
 	{v.excerpt && <p class="mb-8 text-lg text-muted-foreground">{v.excerpt}</p>}
@@ -55,7 +58,7 @@ const isPost = doc.collection === 'post';
 	)}
 
 	{v.body && (
-		<div class="prose prose-lg max-w-none">
+		<div class="prose prose-lg max-w-none" data-tina-field={edit('body')}>
 			<TinaMarkdown content={v.body} components={mdxComponents} />
 		</div>
 	)}

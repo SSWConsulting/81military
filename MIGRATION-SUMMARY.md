@@ -74,7 +74,7 @@ None of these change what visitors see. You can leave them.
   - **Links and footer:** links are charcoal and underlined, turning SSW Red on hover. The footer is a charcoal band with "© year 81 Military Road, Neutral Bay, Sydney" and the Tina llama with "Powered by TinaCMS", on one line from tablet width up. The 404 page matches.
   - **Where the styles live:** the theme tokens are at the top of `src/styles/global.css`, and the page and card styles are at the end of it.
 - **Other page types still use the generic template:** any posts, category pages or new pages added later render with it. It's styled to the brand, but it's not designed per page type.
-- Migrated entries are edited in the `/admin` form. Only the header and footer are click-to-edit.
+- Pages, the header and the footer are click-to-edit in the visual editor. Posts (there are none yet) are edited in the `/admin` form.
 - The starter wants Node 22.22 or later. This machine has 22.14, which works with an engine warning.
 - `pnpm` commands need `COREPACK_ENABLE_STRICT=0` on this machine, because `~/package.json` pins yarn.
 
@@ -82,7 +82,7 @@ None of these change what visitors see. You can leave them.
 
 These differ from what the migration scripts produce, so re-running a script undoes them:
 - **`src/content/page/sample-page.mdx`:** restructured into Business Cards, with the photo moved to Featured Image. `transform-content.ts` would overwrite it.
-- **`tina/collections/wordpress/page.ts` and `post.ts`:** the body field has `templates` (Business Card, YouTube Embed) added. `generate-collections.ts` would remove them.
+- **`tina/collections/wordpress/page.ts` and `post.ts`:** the body field has `templates` (Business Card, YouTube Embed) added. In `page.ts`, the preview address of the front page is `/`. `generate-collections.ts` would remove these.
 
 ## Run it again later
 

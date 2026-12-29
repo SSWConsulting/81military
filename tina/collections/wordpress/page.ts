@@ -2,6 +2,7 @@
 import type { Collection } from 'tinacms';
 import { businessCardTemplate } from '../../../src/components/mdx/BusinessCard.template';
 import { youTubeEmbedTemplate } from '../../../src/components/mdx/YouTubeEmbed.template';
+import wordpress from '../../../src/lib/wordpress.json';
 
 const fields: Collection['fields'] = [
   {
@@ -37,7 +38,11 @@ export const PageCollection: Collection = {
   path: 'src/content/page',
   format: 'mdx',
   ui: {
-    router: ({ document }) => `/${document._sys.breadcrumbs.join('/')}/`,
+    // Changed by hand: the front page is served at `/`, so preview it there. Re-add if this file is regenerated.
+    router: ({ document }) => {
+      const path = document._sys.breadcrumbs.join('/');
+      return path === wordpress.frontPage.path ? '/' : `/${path}/`;
+    },
   },
   fields,
 };

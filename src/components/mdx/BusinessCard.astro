@@ -6,6 +6,7 @@
  * (see BusinessCard.template.ts).
  */
 import { Icon } from 'astro-icon/components';
+import { tinaField } from '@tinacms/astro/tina-field';
 import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
 
 interface Props {
@@ -25,13 +26,15 @@ const { name, logo, address, mapUrl, phone, website, children } = Astro.props;
 const phoneLabel = phone?.replace(/^\+\s+/, '+').trim();
 const phoneHref = phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : undefined;
 const websiteLabel = website?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+// Click-to-edit markers for the visual editor.
+const edit = (field: string) => tinaField(Astro.props as any, field) || undefined;
 const hasDescription = Array.isArray(children?.children) && children.children.length > 0;
 ---
 
 <article class="business-card my-6 rounded-lg border border-border bg-card p-6 shadow-sm sm:p-8">
 	<header class="not-prose flex items-center justify-between gap-6">
-		<h2 class="text-2xl font-bold tracking-tight text-primary sm:text-[1.75rem]">{name}</h2>
-		{logo && <img src={logo} alt={`${name} logo`} class="h-10 w-auto shrink-0 sm:h-12" loading="lazy" />}
+		<h2 class="text-2xl font-bold tracking-tight text-primary sm:text-[1.75rem]" data-tina-field={edit('name')}>{name}</h2>
+		{logo && <img src={logo} alt={`${name} logo`} class="h-10 w-auto shrink-0 sm:h-12" loading="lazy" data-tina-field={edit('logo')} />}
 	</header>
 
 	{(address || phone || website) && (
@@ -39,7 +42,7 @@ const hasDescription = Array.isArray(children?.children) && children.children.le
 			{address && (
 				<li class="flex items-start gap-3">
 					<Icon name="tabler:map-pin" class="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-					<span>
+					<span data-tina-field={edit('address')}>
 						{address}
 						{mapUrl && (
 							<>
@@ -53,20 +56,20 @@ const hasDescription = Array.isArray(children?.children) && children.children.le
 			{phone && (
 				<li class="flex items-start gap-3">
 					<Icon name="tabler:phone" class="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-					<a href={phoneHref} class="card-link">{phoneLabel}</a>
+					<a href={phoneHref} class="card-link" data-tina-field={edit('phone')}>{phoneLabel}</a>
 				</li>
 			)}
 			{website && (
 				<li class="flex items-start gap-3">
 					<Icon name="tabler:world" class="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-					<a href={website} target="_blank" rel="noopener noreferrer" class="card-link break-words">{websiteLabel}</a>
+					<a href={website} target="_blank" rel="noopener noreferrer" class="card-link break-words" data-tina-field={edit('website')}>{websiteLabel}</a>
 				</li>
 			)}
 		</ul>
 	)}
 
 	{hasDescription && (
-		<div class="prose prose-lg mt-6 max-w-none border-t border-border pt-6">
+		<div class="prose prose-lg mt-6 max-w-none border-t border-border pt-6" data-tina-field={edit('children')}>
 			<TinaMarkdown content={children} />
 		</div>
 	)}

@@ -4,9 +4,12 @@
  * homepage, the posts page, CPT archives and taxonomy term pages. URLs follow
  * the WordPress permalinks (see src/lib/wordpress.json).
  */
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
 import Base from '../layouts/Base.astro';
 import Entry from '../components/wordpress/Entry.astro';
 import EntryList from '../components/wordpress/EntryList.astro';
+import { getPage } from '../lib/data';
+import { islands, pageProps } from '../lib/islands';
 import { loadSite, site } from '../lib/wordpress-content';
 
 export async function getStaticPaths() {
@@ -21,12 +24,19 @@ const route = routes.find((r) => r.url === url);
 if (!route) return new Response('Not Found', { status: 404 });
 
 const doc = route.doc;
+// Pages are click-to-edit, so load them again with the visual editor's metadata.
+const page = doc?.collection === 'page' ? (await getPage(doc.path)).data.page : undefined;
 const seo = doc?.values.seo ?? {};
 const title = seo.title || (doc && url !== '/' ? `${doc.title} - ${site.title}` : site.title);
 const description = seo.description || doc?.values.excerpt || site.tagline || site.title;
 ---
 
 <Base title={title} description={description} image={seo.og_image || doc?.values.featured_image} canonical={seo.canonical} noindex={seo.noindex}>
-	{doc && <Entry doc={doc} byFile={byFile} />}
+	{doc && page && (
+		<TinaIsland name="page" wrapper={islands.page.wrapper} params={{ path: doc.path }} primary>
+			<Entry {...pageProps(page)} />
+		</TinaIsland>
+	)}
+	{doc && !page && <Entry doc={doc} byFile={byFile} />}
 	{route.listing && <EntryList listing={route.listing} />}
 </Base>

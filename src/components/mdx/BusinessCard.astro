@@ -42,15 +42,12 @@ const hasDescription = Array.isArray(children?.children) && children.children.le
 			{address && (
 				<li class="flex items-start gap-3">
 					<Icon name="tabler:map-pin" class="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-					<span data-tina-field={edit('address')}>
-						{address}
+					<div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+						<span data-tina-field={edit('address')}>{address}</span>
 						{mapUrl && (
-							<>
-								{' '}·{' '}
-								<a href={mapUrl} target="_blank" rel="noopener noreferrer" class="card-link">View on map</a>
-							</>
+							<a href={mapUrl} target="_blank" rel="noopener noreferrer" class="card-button" aria-label={`View on map: ${name}`} data-tina-field={edit('mapUrl')}>View on map</a>
 						)}
-					</span>
+					</div>
 				</li>
 			)}
 			{phone && (

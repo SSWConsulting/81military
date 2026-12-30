@@ -21,7 +21,7 @@ const contactLinks = (config?.contactLinks ?? []).filter(
 const year = new Date().getFullYear();
 ---
 <footer class="mt-8 bg-[var(--ssw-charcoal)] text-sm text-white/80">
-	<div class="mx-auto flex max-w-3xl flex-col gap-4 px-6 py-8 sm:flex-row sm:items-center sm:justify-between">
+	<div class="mx-auto flex max-w-3xl flex-col gap-4 px-gutter py-8 sm:flex-row sm:items-center sm:justify-between">
 		<p class="sm:whitespace-nowrap">
 			&copy; {year}
 			<span class="font-semibold text-white" data-tina-field={seo ? tinaField(seo, "siteOwner") : undefined}>{seo?.siteOwner}</span>
@@ -40,7 +40,7 @@ const year = new Date().getFullYear();
 				href="https://tina.io"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="group inline-flex items-center gap-2 whitespace-nowrap text-white/70 underline-offset-4 transition-colors hover:text-white"
+				class="group inline-flex items-center gap-2 text-white/70 underline-offset-4 transition-colors hover:text-white"
 			>
 				<img src="/tina-llama.svg" alt="" aria-hidden="true" width="13" height="18" class="h-[18px] w-auto transition-transform group-hover:-rotate-6" />
 				<span><span class="group-hover:underline">Powered by TinaCMS</span><ExternalIcon /></span>

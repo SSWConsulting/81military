@@ -23,7 +23,7 @@ const hasMenu = nav.length > 0 || contactLinks.length > 0;
 ---
 
 <header class="border-t-4 border-t-primary border-b bg-background">
-	<div class="mx-auto flex max-w-3xl items-center justify-between gap-6 px-6 py-6">
+	<div class="mx-auto flex max-w-3xl items-center justify-between gap-6 px-gutter py-6">
 		<a href="/" class="group flex min-w-0 items-center gap-4 sm:gap-5">
 			{seo?.logo && (
 				<img
@@ -76,7 +76,7 @@ const hasMenu = nav.length > 0 || contactLinks.length > 0;
 	</div>
 	{hasMenu && (
 		<div id="mobile-menu-panel" hidden class="border-t bg-background lg:hidden">
-			<div class="mx-auto flex max-w-3xl flex-col px-6 py-4">
+			<div class="mx-auto flex max-w-3xl flex-col px-gutter py-4">
 				{nav.map((item) => (
 					<a
 						href={item.link}

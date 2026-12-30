@@ -31,16 +31,16 @@ const edit = (name: string) => tinaField(v as any, name) || undefined;
 	<section class="relative isolate flex h-[260px] w-full items-end overflow-hidden bg-[var(--ssw-charcoal)] sm:h-[360px] lg:h-[440px]" data-tina-field={edit('featured_image')}>
 		<img src={v.featured_image} alt="" class="absolute inset-0 -z-10 h-full w-full object-cover" fetchpriority="high" />
 		<div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/25 to-transparent" aria-hidden="true"></div>
-		<div class="mx-auto w-full max-w-3xl px-6 pb-8 sm:pb-10">
+		<div class="mx-auto w-full max-w-3xl px-gutter pb-8 sm:pb-10">
 			{isPost && v.date && (
 				<p class="text-sm text-white/80"><FormattedDate date={new Date(v.date)} /></p>
 			)}
-			<h1 class="mt-2 text-4xl font-bold tracking-tight text-white drop-shadow-sm lg:text-5xl" data-tina-field={edit('title')}>{doc.title}</h1>
+			<h1 class="mt-2 text-[min(2.25rem,16vw)] leading-[1.1111] font-bold tracking-tight text-white drop-shadow-sm lg:text-5xl lg:leading-none" data-tina-field={edit('title')}>{doc.title}</h1>
 		</div>
 	</section>
 )}
 
-<main class:list={['mx-auto max-w-3xl px-6 pb-16', v.featured_image ? 'pt-10 sm:pt-12' : 'pt-12 sm:pt-16']}>
+<main class:list={['mx-auto max-w-3xl px-gutter pb-16', v.featured_image ? 'pt-10 sm:pt-12' : 'pt-12 sm:pt-16']}>
 	{!v.featured_image && (
 		<header class="mb-8">
 			{isPost && v.date && (

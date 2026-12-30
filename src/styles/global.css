@@ -81,6 +81,13 @@
 }
 
 
+/* Side padding of the page. 24px as usual; the vw cap stops it from growing with
+   enlarged browser text on phones, where it would squeeze the content. The other
+   min(…rem, …vw) sizes on the site are there for the same reason. */
+@utility px-gutter {
+	padding-inline: min(1.5rem, 7.5vw);
+}
+
 @layer base {
 	* {
 		border-color: var(--border);
@@ -173,6 +180,7 @@ h2 {
 	margin-top: 0.75rem;
 }
 .prose h3 {
+	font-size: min(1.3333em, 11vw);
 	font-weight: 700;
 }
 
@@ -199,6 +207,15 @@ h2 {
 	vertical-align: -0.125em;
 }
 
+/* Business cards: pin, phone and globe icons, centred on the first line of text. */
+.card-icon {
+	--size: min(1.25rem, 6.25vw);
+	flex-shrink: 0;
+	width: var(--size);
+	height: var(--size);
+	margin-top: calc((1lh - var(--size)) / 2);
+}
+
 /* Business cards: small outlined button ("View on map"). */
 .prose .card-button {
 	display: inline-flex;
@@ -211,7 +228,6 @@ h2 {
 	font-size: 0.875rem;
 	font-weight: 500;
 	line-height: 1.25rem;
-	white-space: nowrap;
 	text-decoration: none;
 	transition:
 		color 0.15s,
